@@ -1,13 +1,13 @@
 const MANIFEST = {
   "paper": {
-    "title": "MiDashengLM-Gen: Unified Audio Scene Generation via LLM-Driven Autoregressive Flow Matching",
+    "title": "MiDashengLM-Spatial: Unifying General Audio Understanding and Spatial Awareness",
     "authors": "Xingwei Sun, Heinrich Dinkel, Gang Li, Jiahao Mei, Yadong Niu, Zerui Han, Yuepeng Jiang, Jiahao Zhou, Lichun Fan, Jian Luan",
     "affiliation": "MiLM Plus, Xiaomi Inc.",
     "links": {
       "arxiv": "https://arxiv.org/abs/2608.11804",
       "demo": "#",
-      "huggingface": "https://huggingface.co/mispeech/midashenglm-gen",
-      "github": "https://github.com/xiaomi-research/midashenglm-gen"
+      "huggingface": "https://huggingface.co/mispeech/midashenglm-spatial-7b",
+      "github": "https://github.com/xiaomi-research/midashenglm-spatial"
     }
   },
   "sections": [

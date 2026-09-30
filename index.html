@@ -13,7 +13,7 @@
     <!-- Hero -->
     <header class="hero">
         <h1>MiDashengLM-Spatial</h1>
-        <p class="subtitle">Unified Audio Scene Generation via LLM-Driven Autoregressive Flow Matching</p>
+        <p class="subtitle">Unifying General Audio Understanding and Spatial Awareness</p>
         <p class="authors"></p>
         <p class="affiliation"></p>
         <div class="links"></div>
@@ -23,17 +23,22 @@
     <section id="overview">
         <h2>Overview</h2>
         <p>
-            MiDashengLM-Spatial is an end-to-end framework that uses a pre-trained Large Language Model and audio tokenizer
-            as the backbone, combined with per-token conditional flow matching for <em>autoregressive, variable-length
-            mixed-audio scene generation</em>. It generates coherent 16&nbsp;kHz audio scenes that simultaneously blend speech,
-            music, sound effects, and environmental acoustics from structured text descriptions.
+            MiDashengLM-Spatial, to our knowledge, is the <strong>first open-source end-to-end unified</strong>
+            audio-language model that supports both <strong>general audio understanding</strong> and
+            <strong>spatial awareness</strong> within a single architecture. It extends
+            <a href="https://github.com/xiaomi-research/dasheng-lm">MiDashengLM</a> with
+            <strong>Spatial-Dasheng</strong> through a <strong>hierarchical semantic-to-spatial conditioning
+            (HSSC)</strong> module to separately capture and effectively integrate semantic and spatial audio
+            information. This design enables binaural perception and spatial audio understanding capabilities
+            while preserving general audio understanding capabilities of the base model.
         </p>
         <h3>Highlights</h3>
         <ul class="highlights">
-            <li><strong>Autoregressive generation with per-token flow matching</strong> — combines LLM sequence modeling with continuous flow-based generation, enabling variable-length output via a learned stop head</li>
-            <li><strong>LLM-conditioned high-dimensional audio latents</strong> — generates over 768-dimensional semantic-acoustic latents (25&nbsp;Hz) conditioned on LLM hidden states, achieving rich acoustic modeling without quantization artifacts</li>
-            <li><strong>Audio-text alignment pre-training</strong> — bridges the modality gap by mapping audio latents into the LLM's token space before generation training, critical for cross-modal synthesis</li>
-            <li><strong>Strong speech intelligibility with competitive mixed-audio quality</strong> — approaches dedicated TTS performance on Seed-TTS while maintaining mixed-audio scene generation, and supports 9 languages with emotion control</li>
+            <li><strong>Unified general audio understanding and spatial awareness</strong> — the unified audio-language model that supports both general audio understanding and spatial awareness within a single architecture</li>
+            <li><strong>Spatial-Dasheng</strong> — a spatial audio encoder that performs frame-wise detection and localization of overlapping sound events</li>
+            <li><strong>Hierarchical Semantic-to-Spatial Conditioning (HSSC)</strong> — a conditioning mechanism that hierarchically conveys intermediate semantic representations from the semantic branch to corresponding layers of the spatial branch, allowing spatial modeling to leverage semantic context while preserving the functional separation of the two branches</li>
+            <li><strong>Scalable spatial-scene synthesis</strong> — a data pipeline that constructs 1M spatial acoustic scenes (~13,000 hours) involving environmental sounds, speech, and music, together with rich scene-level spatial descriptions and 6M fact-verified QA pairs</li>
+            <li><strong>Robust spatial perception without compromising generality</strong> — extensive experiments demonstrate that Spatial-Dasheng delivers robust spatial perception and sim-to-real generalization, while MiDashengLM-Spatial acquires spatial awareness without sacrificing general audio understanding</li>
         </ul>
     </section>
 
@@ -42,35 +47,16 @@
         <h2>Architecture</h2>
         <figure class="figure">
             <img src="assets/architecture.png" alt="Architecture" class="arch-img">
-            <figcaption>Left: training pipeline with flow matching loss. Right: autoregressive inference pipeline.</figcaption>
+            <figcaption>MiDashengLM-Spatial: Spatial-Dasheng encoder integrated with MiDashengLM via hierarchical semantic-to-spatial conditioning (HSSC).</figcaption>
         </figure>
-        <table class="component-table">
-            <tr><th>Component</th><th>Details</th></tr>
-            <tr><td>Audio Tokenizer</td><td>DashengTokenizer &rarr; 768-dim latents @ 25&nbsp;Hz, downsampled to 5&nbsp;Hz via audio projector</td></tr>
-            <tr><td>LLM Backbone</td><td>Qwen3-1.7B, fully fine-tuned</td></tr>
-            <tr><td>Flow Matching DiT</td><td>16 layers, hidden dim 2048, 8 heads, MLP ratio 4.0</td></tr>
-            <tr><td>Inference</td><td>10-step Euler ODE solver, CFG scale 2.0</td></tr>
-            <tr><td>Stop Head</td><td>Learned binary classifier for variable-length truncation</td></tr>
-            <tr><td>Output</td><td>16&nbsp;kHz mono WAV, auto-truncated</td></tr>
-        </table>
-    </section>
-
-    <!-- Input Format -->
-    <section id="input-format">
-        <h2>Input Format</h2>
         <p>
-            Input uses structured multi-view captions with special tokens to describe different aspects of an
-            audio scene. Use <code>&lt;|unknown|&gt;</code> for absent elements.
+            <strong>Spatial-Dasheng</strong> is a spatial audio encoder that performs frame-wise detection and
+            localization of overlapping sound events. The <strong>HSSC</strong> module hierarchically conveys
+            intermediate semantic representations from the semantic branch to corresponding layers of the
+            spatial branch, allowing spatial modeling to leverage semantic context while preserving the
+            functional separation of the two branches. The model takes real binaural <code>(2, T)</code> audio
+            as input — mono input still runs but carries no directional information.
         </p>
-        <table class="component-table">
-            <tr><th>Token</th><th>Description</th><th>Example</th></tr>
-            <tr><td><code>&lt;|caption|&gt;</code></td><td>Overall scene description</td><td>A comedian delivering a punchline followed by uproarious crowd laughter and an upbeat jazz band hit</td></tr>
-            <tr><td><code>&lt;|asr|&gt;</code></td><td>Speech transcript</td><td>And that is why I never buy cheap luggage anymore!</td></tr>
-            <tr><td><code>&lt;|speech|&gt;</code></td><td>Speaker characteristics (voice, emotion, style)</td><td>expressive comedic male voice</td></tr>
-            <tr><td><code>&lt;|sfx|&gt;</code></td><td>Sound effects</td><td>uproarious crowd laughter</td></tr>
-            <tr><td><code>&lt;|music|&gt;</code></td><td>Music description</td><td>sudden upbeat jazz band sting</td></tr>
-            <tr><td><code>&lt;|env|&gt;</code></td><td>Environment / ambience</td><td>intimate comedy club</td></tr>
-        </table>
     </section>
 
     <!-- Audio Demonstrations -->
@@ -86,8 +72,8 @@
     <!-- Citation -->
     <section id="citation">
         <h2>Citation</h2>
-        <pre class="code-block"><code>@article{sun2026midashenglmgen,
-  title={MiDashengLM-Spatial: Unified Audio Scene Generation via LLM-Driven Autoregressive Flow Matching},
+        <pre class="code-block"><code>@article{sun2026midashenglmspatial,
+  title={MiDashengLM-Spatial: Unifying General Audio Understanding and Spatial Awareness},
   author={Sun, Xingwei and Dinkel, Heinrich and Li, Gang and Mei, Jiahao and Niu, Yadong and Han, Zerui and Jiang, Yuepeng and Zhou, Jiahao and Fan, Lichun and Luan, Jian},
   journal={arXiv preprint},
   eprint={2608.11804},
