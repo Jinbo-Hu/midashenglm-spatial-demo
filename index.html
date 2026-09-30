@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MiDashengLM-Gen: Unified Audio Scene Generation</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Hero -->
+    <header class="hero">
+        <h1>MiDashengLM-Gen</h1>
+        <p class="subtitle">Unified Audio Scene Generation via LLM-Driven Autoregressive Flow Matching</p>
+        <p class="authors"></p>
+        <p class="affiliation"></p>
+        <div class="links"></div>
+    </header>
+
+    <!-- Overview -->
+    <section id="overview">
+        <h2>Overview</h2>
+        <p>
+            MiDashengLM-Gen is an end-to-end framework that uses a pre-trained Large Language Model and audio tokenizer
+            as the backbone, combined with per-token conditional flow matching for <em>autoregressive, variable-length
+            mixed-audio scene generation</em>. It generates coherent 16&nbsp;kHz audio scenes that simultaneously blend speech,
+            music, sound effects, and environmental acoustics from structured text descriptions.
+        </p>
+        <h3>Highlights</h3>
+        <ul class="highlights">
+            <li><strong>Autoregressive generation with per-token flow matching</strong> — combines LLM sequence modeling with continuous flow-based generation, enabling variable-length output via a learned stop head</li>
+            <li><strong>LLM-conditioned high-dimensional audio latents</strong> — generates over 768-dimensional semantic-acoustic latents (25&nbsp;Hz) conditioned on LLM hidden states, achieving rich acoustic modeling without quantization artifacts</li>
+            <li><strong>Audio-text alignment pre-training</strong> — bridges the modality gap by mapping audio latents into the LLM's token space before generation training, critical for cross-modal synthesis</li>
+            <li><strong>Strong speech intelligibility with competitive mixed-audio quality</strong> — approaches dedicated TTS performance on Seed-TTS while maintaining mixed-audio scene generation, and supports 9 languages with emotion control</li>
+        </ul>
+    </section>
+
+    <!-- Architecture -->
+    <section id="architecture">
+        <h2>Architecture</h2>
+        <figure class="figure">
+            <img src="assets/architecture.png" alt="Architecture" class="arch-img">
+            <figcaption>Left: training pipeline with flow matching loss. Right: autoregressive inference pipeline.</figcaption>
+        </figure>
+        <table class="component-table">
+            <tr><th>Component</th><th>Details</th></tr>
+            <tr><td>Audio Tokenizer</td><td>DashengTokenizer &rarr; 768-dim latents @ 25&nbsp;Hz, downsampled to 5&nbsp;Hz via audio projector</td></tr>
+            <tr><td>LLM Backbone</td><td>Qwen3-1.7B, fully fine-tuned</td></tr>
+            <tr><td>Flow Matching DiT</td><td>16 layers, hidden dim 2048, 8 heads, MLP ratio 4.0</td></tr>
+            <tr><td>Inference</td><td>10-step Euler ODE solver, CFG scale 2.0</td></tr>
+            <tr><td>Stop Head</td><td>Learned binary classifier for variable-length truncation</td></tr>
+            <tr><td>Output</td><td>16&nbsp;kHz mono WAV, auto-truncated</td></tr>
+        </table>
+    </section>
+
+    <!-- Input Format -->
+    <section id="input-format">
+        <h2>Input Format</h2>
+        <p>
+            Input uses structured multi-view captions with special tokens to describe different aspects of an
+            audio scene. Use <code>&lt;|unknown|&gt;</code> for absent elements.
+        </p>
+        <table class="component-table">
+            <tr><th>Token</th><th>Description</th><th>Example</th></tr>
+            <tr><td><code>&lt;|caption|&gt;</code></td><td>Overall scene description</td><td>A comedian delivering a punchline followed by uproarious crowd laughter and an upbeat jazz band hit</td></tr>
+            <tr><td><code>&lt;|asr|&gt;</code></td><td>Speech transcript</td><td>And that is why I never buy cheap luggage anymore!</td></tr>
+            <tr><td><code>&lt;|speech|&gt;</code></td><td>Speaker characteristics (voice, emotion, style)</td><td>expressive comedic male voice</td></tr>
+            <tr><td><code>&lt;|sfx|&gt;</code></td><td>Sound effects</td><td>uproarious crowd laughter</td></tr>
+            <tr><td><code>&lt;|music|&gt;</code></td><td>Music description</td><td>sudden upbeat jazz band sting</td></tr>
+            <tr><td><code>&lt;|env|&gt;</code></td><td>Environment / ambience</td><td>intimate comedy club</td></tr>
+        </table>
+    </section>
+
+    <!-- Audio Demonstrations -->
+    <section id="demos">
+        <h2>Audio Demonstrations</h2>
+        <p>Audio samples across seven categories, demonstrating the model's unified generation capabilities.</p>
+
+        <div class="demo-tabs" id="demo-tabs"></div>
+        <div class="demo-filter" id="demo-filter"></div>
+        <div id="demo-active"></div>
+    </section>
+
+    <!-- Citation -->
+    <section id="citation">
+        <h2>Citation</h2>
+        <pre class="code-block"><code>@article{sun2026midashenglmgen,
+  title={MiDashengLM-Gen: Unified Audio Scene Generation via LLM-Driven Autoregressive Flow Matching},
+  author={Sun, Xingwei and Dinkel, Heinrich and Li, Gang and Mei, Jiahao and Niu, Yadong and Han, Zerui and Jiang, Yuepeng and Zhou, Jiahao and Fan, Lichun and Luan, Jian},
+  journal={arXiv preprint},
+  eprint={2608.11804},
+  archivePrefix={arXiv},
+  year={2026}
+}</code></pre>
+        <p class="license">Licensed under the Apache License 2.0.</p>
+    </section>
+
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
