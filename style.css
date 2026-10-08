@@ -363,6 +363,14 @@ code {
     margin-top: 8px;
 }
 
+/* Contributors */
+.contributors {
+    font-size: 14px;
+    color: #555;
+    line-height: 1.7;
+    margin-bottom: 16px;
+}
+
 /* Demo tabs */
 .demo-tabs {
     display: flex;

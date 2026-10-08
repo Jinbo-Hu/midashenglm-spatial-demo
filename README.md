@@ -160,9 +160,9 @@ bash scripts/run_mmaupro.sh     # MMAU-Pro inference + scoring (two conda envs)
 ## Citation
 
 ```bibtex
-@article{sun2026midashenglmspatial,
+@article{hu2026midashenglmspatial,
   title={MiDashengLM-Spatial: Unifying General Audio Understanding and Spatial Awareness},
-  author={Sun, Xingwei and Dinkel, Heinrich and Li, Gang and Mei, Jiahao and Niu, Yadong and Han, Zerui and Jiang, Yuepeng and Zhou, Jiahao and Fan, Lichun and Luan, Jian},
+  author={Hu, Jinbo and Su, Hang and Fan, Lichun and Dinkel, Heinrich and Li, Gang and Dai, Zhanchen and Zhang, Yiru and Liu, Chang and Wang, Peng and Wu, Junnan and Luan, Jian and Zou, Cong and Qu, Heng},
   journal={arXiv preprint},
   eprint={2608.11804},
   archivePrefix={arXiv},

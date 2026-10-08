@@ -1,8 +1,8 @@
 const MANIFEST = {
   "paper": {
     "title": "MiDashengLM-Spatial: Unifying General Audio Understanding and Spatial Awareness",
-    "authors": "Xingwei Sun, Heinrich Dinkel, Gang Li, Jiahao Mei, Yadong Niu, Zerui Han, Yuepeng Jiang, Jiahao Zhou, Lichun Fan, Jian Luan",
-    "affiliation": "Xiaoai Plus, Dasheng Team, Xiaomi Inc.",
+    "authors": "Xiaoai Plus, Dasheng Team",
+    "affiliation": "Xiaomi Inc., China",
     "links": {
       "arxiv": "https://arxiv.org/abs/2608.11804",
       "demo": "#",
