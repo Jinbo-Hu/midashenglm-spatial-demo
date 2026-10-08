@@ -1,4 +1,4 @@
-/* MiDashengLM-Gen Demo Gallery — App Logic (Tabbed Pagination) */
+/* MiDashengLM-Spatial Demo Gallery — App Logic (Tabbed Pagination) */
 
 (function () {
     'use strict';

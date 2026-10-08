@@ -2,7 +2,7 @@
 
 ***Unifying General Audio Understanding and Spatial Awareness***
 
-[![arXiv](https://img.shields.io/badge/arXiv-2608.11804-b31b1b)](???)&nbsp;&nbsp;[![HuggingFace Model](https://img.shields.io/badge/HuggingFace-Model-FFD21E)](https://huggingface.co/mispeech/midashenglm-spatial-7b)&nbsp;&nbsp;[![Demo Page](https://img.shields.io/badge/Demo-Page-0366d6)](???)&nbsp;&nbsp;[![GitHub](https://img.shields.io/badge/GitHub-Repo-181717)](https://github.com/xiaomi-research/midashenglm-spatial)
+[![arXiv](https://img.shields.io/badge/arXiv-2608.11804-b31b1b)](https://arxiv.org/abs/2608.11804)&nbsp;&nbsp;[![HuggingFace Model](https://img.shields.io/badge/HuggingFace-Model-FFD21E)](https://huggingface.co/mispeech/midashenglm-spatial-7b)&nbsp;&nbsp;[![GitHub](https://img.shields.io/badge/GitHub-Repo-181717)](https://github.com/xiaomi-research/midashenglm-spatial)
 
 ## Overview
 
@@ -18,7 +18,7 @@
 
 ## Architecture
 
-![Architecture](assets/MiDashengLM-Spatial.png)
+![Architecture](assets/architecture.png)
 
 ## Benchmarking
 
@@ -158,6 +158,17 @@ bash scripts/run_mmaupro.sh     # MMAU-Pro inference + scoring (two conda envs)
 ```
 
 ## Citation
+
+```bibtex
+@article{sun2026midashenglmspatial,
+  title={MiDashengLM-Spatial: Unifying General Audio Understanding and Spatial Awareness},
+  author={Sun, Xingwei and Dinkel, Heinrich and Li, Gang and Mei, Jiahao and Niu, Yadong and Han, Zerui and Jiang, Yuepeng and Zhou, Jiahao and Fan, Lichun and Luan, Jian},
+  journal={arXiv preprint},
+  eprint={2608.11804},
+  archivePrefix={arXiv},
+  year={2026}
+}
+```
 
 ## License
 

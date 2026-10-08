@@ -2,7 +2,7 @@ const MANIFEST = {
   "paper": {
     "title": "MiDashengLM-Spatial: Unifying General Audio Understanding and Spatial Awareness",
     "authors": "Xingwei Sun, Heinrich Dinkel, Gang Li, Jiahao Mei, Yadong Niu, Zerui Han, Yuepeng Jiang, Jiahao Zhou, Lichun Fan, Jian Luan",
-    "affiliation": "MiLM Plus, Xiaomi Inc.",
+    "affiliation": "Xiaoai Plus, Dasheng Team, Xiaomi Inc.",
     "links": {
       "arxiv": "https://arxiv.org/abs/2608.11804",
       "demo": "#",
@@ -188,7 +188,7 @@ const MANIFEST = {
     {
       "id": "mixed",
       "title": "3. Mixed Audio",
-      "description": "Combined speech, music, and sound effects in single audio scenes from MeCAT and custom cinematic prompts.",
+      "description": "Understanding of combined speech, music, and sound effects in single audio scenes from MeCAT.",
       "samples": [
         {
           "wav": "audio/mixed/mixed_01.wav",
@@ -319,7 +319,7 @@ const MANIFEST = {
     {
       "id": "multilingual",
       "title": "4. Multilingual Speech",
-      "description": "Text-to-speech in nine languages: English, Chinese, Spanish, Portuguese, Russian, French, Japanese, Korean, and German.",
+      "description": "Speech recognition across nine languages: English, Chinese, Spanish, Portuguese, Russian, French, Japanese, Korean, and German.",
       "samples": [
         {
           "wav": "audio/multilingual/english/english_01.wav",
@@ -1046,7 +1046,7 @@ const MANIFEST = {
     {
       "id": "emotion",
       "title": "5. Emotional Speech",
-      "description": "Angry, happy, and sad emotions with text-related prompts, in both English and Chinese.",
+      "description": "Emotion recognition and transcription of angry, happy, and sad speech in English and Chinese.",
       "samples": [
         {
           "wav": "audio/emotion/angry/angry_en_01.wav",
@@ -1233,7 +1233,7 @@ const MANIFEST = {
     {
       "id": "hard",
       "title": "6. Hard Pronunciation Speech",
-      "description": "Tongue twisters and challenging pronunciation texts in English and Chinese.",
+      "description": "Speech recognition on tongue twisters and challenging long-form texts in English and Chinese.",
       "samples": [
         {
           "wav": "audio/hard/en/hard_en_01.wav",
