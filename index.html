@@ -8,13 +8,12 @@
 </head>
 <body>
 
-<div class="container">
+<div class="page">
 
     <!-- Hero -->
     <header class="hero">
-        <h1>MiDashengLM-Spatial</h1>
+        <h1>&#127911; MiDashengLM-Spatial</h1>
         <p class="subtitle">Unifying General Audio Understanding and Spatial Awareness</p>
-        <p class="authors"></p>
         <p class="affiliation"></p>
         <div class="links"></div>
     </header>
@@ -22,70 +21,60 @@
     <!-- Overview -->
     <section id="overview">
         <h2>Overview</h2>
-        <p>
-            MiDashengLM-Spatial, to our knowledge, is the <strong>first open-source end-to-end unified</strong>
-            audio-language model that supports both <strong>general audio understanding</strong> and
-            <strong>spatial awareness</strong> within a single architecture. It extends
-            <a href="https://github.com/xiaomi-research/dasheng-lm">MiDashengLM</a> with
-            <strong>Spatial-Dasheng</strong> through a <strong>hierarchical semantic-to-spatial conditioning
-            (HSSC)</strong> module to separately capture and effectively integrate semantic and spatial audio
-            information. This design enables binaural perception and spatial audio understanding capabilities
-            while preserving general audio understanding capabilities of the base model.
-        </p>
-        <h3>Highlights</h3>
-        <ul class="highlights">
-            <li><strong>Unified general audio understanding and spatial awareness</strong> — the unified audio-language model that supports both general audio understanding and spatial awareness within a single architecture</li>
-            <li><strong>Spatial-Dasheng</strong> — a spatial audio encoder that performs frame-wise detection and localization of overlapping sound events</li>
-            <li><strong>Hierarchical Semantic-to-Spatial Conditioning (HSSC)</strong> — a conditioning mechanism that hierarchically conveys intermediate semantic representations from the semantic branch to corresponding layers of the spatial branch, allowing spatial modeling to leverage semantic context while preserving the functional separation of the two branches</li>
-            <li><strong>Scalable spatial-scene synthesis</strong> — a data pipeline that constructs 1M spatial acoustic scenes (~13,000 hours) involving environmental sounds, speech, and music, together with rich scene-level spatial descriptions and 6M fact-verified QA pairs</li>
-            <li><strong>Robust spatial perception without compromising generality</strong> — extensive experiments demonstrate that Spatial-Dasheng delivers robust spatial perception and sim-to-real generalization, while MiDashengLM-Spatial acquires spatial awareness without sacrificing general audio understanding</li>
-        </ul>
+        <div class="card">
+            <p>
+                MiDashengLM-Spatial, to our knowledge, is the <strong>first open-source end-to-end unified</strong>
+                audio-language model that supports both <strong>general audio understanding</strong> and
+                <strong>spatial awareness</strong> within a single architecture. It extends
+                <a href="https://github.com/xiaomi-research/dasheng-lm">MiDashengLM</a> with
+                <strong>Spatial-Dasheng</strong> through a <strong>hierarchical semantic-to-spatial conditioning
+                (HSSC)</strong> module to separately capture and effectively integrate semantic and spatial audio
+                information. This design enables binaural perception and spatial audio understanding capabilities
+                while preserving general audio understanding capabilities of the base model.
+            </p>
+            <h3 style="margin-top: 20px;">Highlights</h3>
+            <ul class="highlights">
+                <li><strong>Unified general audio understanding and spatial awareness</strong> — the unified audio-language model that supports both general audio understanding and spatial awareness within a single architecture</li>
+                <li><strong>Spatial-Dasheng</strong> — a spatial audio encoder that performs frame-wise detection and localization of overlapping sound events</li>
+                <li><strong>Hierarchical Semantic-to-Spatial Conditioning (HSSC)</strong> — a conditioning mechanism that hierarchically conveys intermediate semantic representations from the semantic branch to corresponding layers of the spatial branch, allowing spatial modeling to leverage semantic context while preserving the functional separation of the two branches</li>
+                <li><strong>Scalable spatial-scene synthesis</strong> — a data pipeline that constructs 1M spatial acoustic scenes (~13,000 hours) involving environmental sounds, speech, and music, together with rich scene-level spatial descriptions and 6M fact-verified QA pairs</li>
+                <li><strong>Robust spatial perception without compromising generality</strong> — extensive experiments demonstrate that Spatial-Dasheng delivers robust spatial perception and sim-to-real generalization, while MiDashengLM-Spatial acquires spatial awareness without sacrificing general audio understanding</li>
+            </ul>
+        </div>
     </section>
 
     <!-- Architecture -->
     <section id="architecture">
         <h2>Architecture</h2>
-        <figure class="figure">
-            <img src="assets/architecture.png" alt="Architecture" class="arch-img">
-            <figcaption>MiDashengLM-Spatial: Spatial-Dasheng encoder integrated with MiDashengLM via hierarchical semantic-to-spatial conditioning (HSSC).</figcaption>
-        </figure>
-        <p>
-            <strong>Spatial-Dasheng</strong> is a spatial audio encoder that performs frame-wise detection and
-            localization of overlapping sound events. The <strong>HSSC</strong> module hierarchically conveys
-            intermediate semantic representations from the semantic branch to corresponding layers of the
-            spatial branch, allowing spatial modeling to leverage semantic context while preserving the
-            functional separation of the two branches. The model takes real binaural <code>(2, T)</code> audio
-            as input — mono input still runs but carries no directional information.
-        </p>
+        <div class="card">
+            <figure class="figure">
+                <img src="assets/architecture.png" alt="Architecture" class="arch-img">
+                <figcaption>MiDashengLM-Spatial: Spatial-Dasheng encoder integrated with MiDashengLM via hierarchical semantic-to-spatial conditioning (HSSC).</figcaption>
+            </figure>
+        </div>
     </section>
 
     <!-- Audio Demonstrations -->
     <section id="demos">
-        <h2>Audio Demonstrations</h2>
-        <p>Audio samples across six categories, demonstrating the model's unified audio understanding capabilities, including audio captioning, speech recognition, and emotion recognition.</p>
-
-        <div class="demo-tabs" id="demo-tabs"></div>
-        <div class="demo-filter" id="demo-filter"></div>
-        <div id="demo-active"></div>
+        <h2>Binaural Audio Demonstrations</h2>
+        <p class="section-desc">
+            <span class="headphone-note">&#127911; Best experienced with headphones.</span>
+        </p>
+        <div id="demo-sections"></div>
     </section>
 
     <!-- Citation -->
     <section id="citation">
         <h2>Citation</h2>
-        <p class="contributors">
-            <strong>Core Contributors:</strong> Jinbo Hu, Hang Su, Lichun Fan<br>
-            <strong>Contributors:</strong> Heinrich Dinkel, Gang Li, Zhanchen Dai, Yiru Zhang, Chang Liu, Peng Wang, Junnan Wu<br>
-            <strong>Supervisors:</strong> Jian Luan, Cong Zou, Heng Qu
-        </p>
-        <pre class="code-block"><code>@article{hu2026midashenglmspatial,
-  title={MiDashengLM-Spatial: Unifying General Audio Understanding and Spatial Awareness},
-  author={Hu, Jinbo and Su, Hang and Fan, Lichun and Dinkel, Heinrich and Li, Gang and Dai, Zhanchen and Zhang, Yiru and Liu, Chang and Wang, Peng and Wu, Junnan and Luan, Jian and Zou, Cong and Qu, Heng},
-  journal={arXiv preprint},
-  eprint={2608.11804},
-  archivePrefix={arXiv},
-  year={2026}
+        <div class="card">
+            <pre class="code-block"><code>@article{hu2026midashenglmspatial,
+    title={MiDashengLM-Spatial: Unifying General Audio Understanding and Spatial Awareness},
+    author={Jinbo Hu and Hang Su and Lichun Fan and Heinrich Dinkel and Gang Li and Zhanchen Dai and Yiru Zhang and Chang Liu and Peng Wang and Junnan Wu and Jian Luan and Cong Zou and Heng Qu},
+    year={2026},
+    journal={arXiv preprint arxiv:2610.11156},
 }</code></pre>
-        <p class="license">Licensed under the Apache License 2.0.</p>
+            <p class="license">Licensed under the Apache License 2.0.</p>
+        </div>
     </section>
 
 </div>

@@ -2,7 +2,7 @@
 
 ***Unifying General Audio Understanding and Spatial Awareness***
 
-[![arXiv](https://img.shields.io/badge/arXiv-2608.11804-b31b1b)](https://arxiv.org/abs/2608.11804)&nbsp;&nbsp;[![HuggingFace Model](https://img.shields.io/badge/HuggingFace-Model-FFD21E)](https://huggingface.co/mispeech/midashenglm-spatial-7b)&nbsp;&nbsp;[![GitHub](https://img.shields.io/badge/GitHub-Repo-181717)](https://github.com/xiaomi-research/midashenglm-spatial)
+[![arXiv](https://img.shields.io/badge/arXiv-2610.11156-b31b1b)](https://arxiv.org/abs/2610.11156)&nbsp;&nbsp;[![HuggingFace Model](https://img.shields.io/badge/HuggingFace-Model-FFD21E)](https://huggingface.co/mispeech/midashenglm-spatial-7b)&nbsp;&nbsp;[![GitHub](https://img.shields.io/badge/GitHub-Repo-181717)](https://github.com/xiaomi-research/midashenglm-spatial)
 
 ## Overview
 
@@ -164,7 +164,7 @@ bash scripts/run_mmaupro.sh     # MMAU-Pro inference + scoring (two conda envs)
   title={MiDashengLM-Spatial: Unifying General Audio Understanding and Spatial Awareness},
   author={Hu, Jinbo and Su, Hang and Fan, Lichun and Dinkel, Heinrich and Li, Gang and Dai, Zhanchen and Zhang, Yiru and Liu, Chang and Wang, Peng and Wu, Junnan and Luan, Jian and Zou, Cong and Qu, Heng},
   journal={arXiv preprint},
-  eprint={2608.11804},
+  eprint={2610.11156},
   archivePrefix={arXiv},
   year={2026}
 }
